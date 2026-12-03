@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/funciones.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
@@ -15,23 +16,19 @@ if ($nombre === '' || $cantidad === '') {
     exit;
 }
 
-if (mb_strlen($nombre, 'UTF-8') < 3) {
+// Validación de nombre mediante función
+if (!validarNombre($nombre)) {
     header('Location: index.php?estado=nombre_invalido');
     exit;
 }
 
-if (!is_numeric($cantidad)) {
+// Validación de cantidad mediante función
+if (!validarCantidad($cantidad)) {
     header('Location: index.php?estado=cantidad_invalida');
     exit;
 }
 
 $cantidadInt = (int) $cantidad;
-
-// Validar que la cantidad sea estrictamente mayor a 0
-if ($cantidadInt <= 0) {
-    header('Location: index.php?estado=cantidad_invalida');
-    exit;
-}
 
 $sentencia = $conexion->prepare(
     'INSERT INTO productos (nombre, cantidad)
