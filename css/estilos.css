@@ -1,17 +1,18 @@
+
 :root {
-    --azul-oscuro: #cc50e2;
-    --azul-principal: #1457a6;
-    --azul-claro: #eaf4ff;
-    --turquesa: #13a8b5;
+    --azul-oscuro: #b65b83;
+    --azul-principal: #d98bad;
+    --azul-claro: #fff0f5;
+    --turquesa: #e8a6c8;
     --blanco: #ffffff;
-    --gris-fondo: #f4f7fb;
-    --gris-texto: #526274;
-    --borde: #d9e3ef;
+    --gris-fondo: #fff7fa;
+    --gris-texto: #806777;
+    --borde: #f0d5e2;
     --verde: #18794e;
     --verde-claro: #def7e8;
     --rojo: #eb4337;
     --rojo-claro: #fee4e2;
-    --sombra: 0 12px 30px rgba(8, 43, 99, 0.12);
+    --sombra: 0 12px 30px rgba(182, 91, 131, 0.12);
 }
 
 * {
@@ -25,13 +26,14 @@ body {
     font-family: Montserrat, Arial, sans-serif;
 }
 
+/* ENCABEZADO */
 .encabezado {
     padding: 36px 20px;
     background: linear-gradient(
         135deg,
-        var(--azul-oscuro),
-        var(--azul-principal),
-        var(--turquesa)
+        #f8c8dc,
+        #f4a6c1,
+        #eec0eb
     );
     color: var(--blanco);
 }
@@ -57,6 +59,7 @@ body {
     text-transform: uppercase;
 }
 
+/* CONTENEDOR PRINCIPAL */
 .contenedor {
     display: grid;
     grid-template-columns: 350px 1fr;
@@ -65,6 +68,7 @@ body {
     margin: 30px auto;
 }
 
+/* TARJETAS */
 .tarjeta {
     padding: 25px;
     background: var(--blanco);
@@ -81,6 +85,7 @@ body {
     line-height: 1.5;
 }
 
+/* FORMULARIO */
 .campo {
     margin-bottom: 18px;
 }
@@ -94,16 +99,17 @@ label {
 input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #aebed0;
+    border: 1px solid #e5b8cc;
     border-radius: 8px;
     font: inherit;
 }
 
 input:focus {
     border-color: var(--azul-principal);
-    outline: 3px solid rgba(20, 87, 166, 0.15);
+    outline: 3px solid rgba(217, 139, 173, 0.15);
 }
 
+/* BOTONES */
 button {
     width: 100%;
     padding: 13px;
@@ -114,12 +120,14 @@ button {
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
 
 button:hover {
     background: var(--azul-oscuro);
 }
 
+/* MENSAJES */
 .mensaje {
     margin: 15px 0;
     padding: 12px;
@@ -137,6 +145,7 @@ button:hover {
     color: var(--rojo);
 }
 
+/* TABLA */
 .tabla-contenedor {
     overflow-x: auto;
 }
@@ -162,6 +171,7 @@ tbody tr:hover {
     background: var(--azul-claro);
 }
 
+/* ESTADOS DE PRODUCTOS */
 .estado {
     display: inline-block;
     padding: 6px 10px;
@@ -180,18 +190,21 @@ tbody tr:hover {
     color: var(--rojo);
 }
 
+/* SIN REGISTROS */
 .sin-registros {
     padding: 30px;
     color: var(--gris-texto);
     text-align: center;
 }
 
+/* PIE DE PÁGINA */
 footer {
     padding: 20px;
     color: var(--gris-texto);
     text-align: center;
 }
 
+/* DISEÑO RESPONSIVO */
 @media (max-width: 850px) {
     .contenedor {
         grid-template-columns: 1fr;
