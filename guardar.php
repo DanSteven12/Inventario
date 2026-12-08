@@ -10,8 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $nombre = trim($_POST['nombre'] ?? '');
 $cantidad = $_POST['cantidad'] ?? '';
+$precio = trim((string) ($_POST['precio'] ?? ''));
 
-if ($nombre === '' || $cantidad === '') {
+if ($nombre === '' || $cantidad === '' || $precio === '') {
     header('Location: index.php?estado=incompleto');
     exit;
 }
@@ -28,16 +29,24 @@ if (!validarCantidad($cantidad)) {
     exit;
 }
 
+// Validación de precio mediante función
+if (!validarPrecioProducto($precio)) {
+    header('Location: index.php?estado=precio_invalido');
+    exit;
+}
+
 $cantidadInt = (int) $cantidad;
+$precioFloat = round((float) $precio, 2);
 
 $sentencia = $conexion->prepare(
-    'INSERT INTO productos (nombre, cantidad)
-     VALUES (:nombre, :cantidad)'
+    'INSERT INTO productos (nombre, cantidad, precio)
+     VALUES (:nombre, :cantidad, :precio)'
 );
 
 $sentencia->execute([
     'nombre' => $nombre,
-    'cantidad' => $cantidadInt
+    'cantidad' => $cantidadInt,
+    'precio' => $precioFloat
 ]);
 
 header('Location: index.php?estado=guardado');
