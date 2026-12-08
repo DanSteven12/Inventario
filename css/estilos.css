@@ -1,6 +1,6 @@
 :root {
     --azul-oscuro: #cc50e2;
-    --azul-principal: #1457a6;
+    --azul-principal: #14a627;
     --azul-claro: #eaf4ff;
     --turquesa: #13a8b5;
     --blanco: #ffffff;
@@ -29,7 +29,7 @@ body {
     padding: 36px 20px;
     background: linear-gradient(
         135deg,
-        var(--azul-oscuro),
+        var(--rosa-oscuro),
         var(--azul-principal),
         var(--turquesa)
     );
