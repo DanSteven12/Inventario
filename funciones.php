@@ -21,3 +21,14 @@ function validarCantidad(mixed $cantidad): bool {
     return (int) $cantidad > 0;
 }
 
+/**
+ * Valida que el precio sea un número válido y mayor a 0.
+ */
+function validarPrecioProducto(mixed $precio): bool {
+    if (!is_numeric($precio)) {
+        return false;
+    }
+    $valor = (float) $precio;
+    return is_finite($valor) && $valor > 0;
+}
+

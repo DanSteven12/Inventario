@@ -68,11 +68,51 @@ echo "Rechazadas: $rechazadasCantidad" . PHP_EOL;
 echo "Total evaluados: " . ($aceptadasCantidad + $rechazadasCantidad) . PHP_EOL;
 
 echo PHP_EOL;
-$totalAceptadas = $aceptadas + $aceptadasCantidad;
-$totalRechazadas = $rechazadas + $rechazadasCantidad;
+
+// ==========================================
+// PRUEBAS DE VALIDACIÓN DE PRECIO
+// ==========================================
+echo "=== Pruebas de validarPrecioProducto() ===" . PHP_EOL;
+
+$casosPrecio = [
+    [25.50, true],
+    ["19.99", true],
+    [0, false],
+    [-10, false],
+    ["abc", false],
+    ["", false],
+];
+
+$aceptadasPrecio = 0;
+$rechazadasPrecio = 0;
+
+foreach ($casosPrecio as [$entrada, $esperado]) {
+    $resultado = validarPrecioProducto($entrada);
+    $textoEntrada = $entrada === "" ? "'' (vacío)" : "'$entrada'";
+
+    if ($resultado === $esperado) {
+        $aceptadasPrecio++;
+        echo "Prueba de precio $textoEntrada pasó." . PHP_EOL;
+    } else {
+        $rechazadasPrecio++;
+        echo "Prueba de precio $textoEntrada falló. Resultado esperado: " . ($esperado ? 'true' : 'false') . ", resultado obtenido: " . ($resultado ? 'true' : 'false') . PHP_EOL;
+    }
+}
+
+echo PHP_EOL;
+echo "Resumen de validación de precios:" . PHP_EOL;
+echo "Aceptadas: $aceptadasPrecio" . PHP_EOL;
+echo "Rechazadas: $rechazadasPrecio" . PHP_EOL;
+echo "Total evaluados: " . ($aceptadasPrecio + $rechazadasPrecio) . PHP_EOL;
+
+echo PHP_EOL;
+$totalAceptadas = $aceptadas + $aceptadasCantidad + $aceptadasPrecio;
+$totalRechazadas = $rechazadas + $rechazadasCantidad + $rechazadasPrecio;
 $totalGeneral = $totalAceptadas + $totalRechazadas;
 
 echo "Resumen Total de Pruebas:" . PHP_EOL;
 echo "Total aceptadas: $totalAceptadas" . PHP_EOL;
 echo "Total rechazadas: $totalRechazadas" . PHP_EOL;
 echo "Total general evaluados: $totalGeneral" . PHP_EOL;
+
+exit($totalRechazadas > 0 ? 1 : 0);

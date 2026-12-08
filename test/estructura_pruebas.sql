@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS `productos` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `nombre` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
   `cantidad` int NOT NULL,
+  `precio` decimal(10,2) NOT NULL,
   `fecharegistro` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB

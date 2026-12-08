@@ -7,6 +7,7 @@ $consulta = $conexion->query(
         id,
         nombre,
         cantidad,
+        precio,
         fecharegistro
     FROM productos
     ORDER BY id asc'
@@ -50,7 +51,7 @@ $estado = $_GET['estado'] ?? '';
             <h2>Registrar producto</h2>
 
             <p class="descripcion">
-                Escriba el nombre del producto y su cantidad.
+                Escriba el nombre del producto, su cantidad y su precio.
             </p>
 
             <?php if ($estado === 'guardado'): ?>
@@ -74,6 +75,12 @@ $estado = $_GET['estado'] ?? '';
             <?php if ($estado === 'cantidad_invalida'): ?>
                 <div class="mensaje error">
                     La cantidad debe ser un número entero mayor a 0.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'precio_invalido'): ?>
+                <div class="mensaje error">
+                    El precio debe ser un número mayor a 0.
                 </div>
             <?php endif; ?>
 
@@ -103,7 +110,24 @@ $estado = $_GET['estado'] ?? '';
                         type="number"
                         id="cantidad"
                         name="cantidad"
+                        min="1"
                         placeholder="Ejemplo: 10"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="precio">
+                        Precio
+                    </label>
+
+                    <input
+                        type="number"
+                        id="precio"
+                        name="precio"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Ejemplo: 25.50"
                         required
                     >
                 </div>
@@ -132,6 +156,7 @@ $estado = $_GET['estado'] ?? '';
                             <th>ID</th>
                             <th>Producto</th>
                             <th>Cantidad</th>
+                            <th>Precio</th>
                             <th>Estado</th>
                             <th>Fecha</th>
                         </tr>
@@ -140,7 +165,7 @@ $estado = $_GET['estado'] ?? '';
                     <tbody>
                         <?php if (count($productos) === 0): ?>
                             <tr>
-                                <td colspan="5" class="sin-registros">
+                                <td colspan="6" class="sin-registros">
                                     No hay productos registrados.
                                 </td>
                             </tr>
@@ -162,6 +187,10 @@ $estado = $_GET['estado'] ?? '';
 
                                 <td>
                                     <?php echo $producto['cantidad']; ?>
+                                </td>
+
+                                <td>
+                                    <?php echo '$' . number_format((float) ($producto['precio'] ?? 0), 2); ?>
                                 </td>
 
                                 <td>
